@@ -1,4 +1,5 @@
 """Forecast maths, Power BI files, and figures quoted in the documents."""
+import json
 import re
 
 import numpy as np
@@ -28,7 +29,30 @@ def test_power_bi_files_match_the_sql_results():
         assert abs((d <= t).mean() - p.within_target[g]) < 1e-9
         n = len(d)
         assert abs(d.iloc[n - n // 10 - 1] / 60 - p.p90_h[g]) < 1e-6        # same rank as the DAX measure
-    assert "neera" not in (ROOT / "powerbi" / "model.tmdl").read_text()
+    assert not any("Users" in f.read_text() for f in (ROOT / "powerbi").rglob("*") if f.suffix in (".tmdl", ".json", ".pbip", ".pbir"))
+
+
+def test_every_report_field_exists_in_the_model():
+    known = set()
+    for f in (ROOT / "powerbi" / "ed_patient_flow.SemanticModel" / "definition" / "tables").glob("*.tmdl"):
+        t = f.read_text()
+        known |= {(f.stem, "Measure", a or b) for a, b in re.findall(r"^\tmeasure (?:'([^']+)'|(\S+)) =", t, re.M)}
+        known |= {(f.stem, "Column", a or b) for a, b in re.findall(r"^\tcolumn (?:'([^']+)'|(\S+))", t, re.M)}
+    used = set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            for kind in ("Measure", "Column"):
+                if isinstance(x.get(kind), dict) and "Property" in x[kind]:
+                    used.add((x[kind]["Expression"]["SourceRef"]["Entity"], kind, x[kind]["Property"]))
+            x = list(x.values())
+        if isinstance(x, list):
+            for y in x:
+                walk(y)
+    visuals = list((ROOT / "powerbi" / "ed_patient_flow.Report").rglob("visual.json"))
+    for f in visuals:
+        walk(json.loads(f.read_text()))
+    assert len(visuals) == 24 and len(used) > 15 and used <= known, used - known
 
 
 def test_power_bi_spec_values():

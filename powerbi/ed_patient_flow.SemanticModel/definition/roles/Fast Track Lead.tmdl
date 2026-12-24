@@ -1,0 +1,4 @@
+role 'Fast Track Lead'
+	modelPermission: read
+
+	tablePermission fct_visits = fct_visits[area] = "Fast track"

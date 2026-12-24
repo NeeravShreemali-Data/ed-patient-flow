@@ -1,0 +1,43 @@
+table scenario_summary
+
+	/// Change in the share within target, percentage points
+	measure 'Admitted Change' = SUM ( scenario_summary[admitted_points] )
+		formatString: +0.0;-0.0;0.0
+
+	/// Change in the share within target, percentage points
+	measure 'High Urgency Change' = SUM ( scenario_summary[high_urgency_points] )
+		formatString: +0.0;-0.0;0.0
+
+	/// Change in the share within target, percentage points
+	measure 'Low Urgency Change' = SUM ( scenario_summary[low_urgency_points] )
+		formatString: +0.0;-0.0;0.0
+
+	column scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column admitted_points
+		dataType: double
+		summarizeBy: none
+		sourceColumn: admitted_points
+
+	column high_urgency_points
+		dataType: double
+		summarizeBy: none
+		sourceColumn: high_urgency_points
+
+	column low_urgency_points
+		dataType: double
+		summarizeBy: none
+		sourceColumn: low_urgency_points
+
+	partition scenario_summary = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\ed-powerbi\scenario_summary.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"scenario", type text}, {"admitted_points", type number}, {"high_urgency_points", type number}, {"low_urgency_points", type number}}, "en-US")
+				in
+					Typed

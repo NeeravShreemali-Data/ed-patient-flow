@@ -1,0 +1,11 @@
+relationship rel_visit_date
+	fromColumn: fct_visits.arrival_date
+	toColumn: dim_date.Date
+
+relationship rel_board_date
+	fromColumn: boarders_8am.day
+	toColumn: dim_date.Date
+
+relationship rel_visit_group
+	fromColumn: fct_visits.patient_group
+	toColumn: dim_group.patient_group

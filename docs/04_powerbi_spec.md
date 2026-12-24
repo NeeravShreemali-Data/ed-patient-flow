@@ -1,13 +1,13 @@
-# Power BI specification
+# Power BI report
 
-The model is written as a TMDL script, `powerbi/model.tmdl`. **Report pages: not built yet.**
+| File | What it is |
+| --- | --- |
+| `powerbi/ed_patient_flow.pbix` | The finished report, with its data. Open it in Power BI Desktop |
+| `powerbi/ed_patient_flow.pbip` | The same report as a project: model (TMDL) and pages (JSON) as text files, written by `src/edflow/powerbi.py` and `powerbi_report.py` |
 
-## Load the model
-
-1. Copy the four CSV files in `outputs/powerbi/` to `C:\ed-powerbi`.
-2. In Power BI Desktop, open a blank report, go to **TMDL view**, paste `powerbi/model.tmdl` and
-   choose **Apply**.
-3. Choose **Refresh now** and compare the cards with the table below.
+**To refresh, or to open the project version:** copy the four CSV files in `outputs/powerbi/` to `C:\ed-powerbi`,
+open the file and choose **Refresh**. If the first refresh of the project reports a cyclic reference, refresh again;
+this happened once in three loads and the second refresh worked.
 
 ## Expected values, no filters
 
@@ -25,15 +25,18 @@ The model is written as a TMDL script, `powerbi/model.tmdl`. **Report pages: not
 | Waiting for Bed at 8am | 7.1 |
 
 `tests/test_outputs.py` checks these values against the CSV files, using the same nearest-rank rule
-as the DAX measure.
+as the DAX measure. Another test checks that every field used on a page exists in the model.
+
+**Checked in Power BI Desktop on 23 December 2026:** every figure shown on the pages matched this table. Visits and
+Completed Visits are not shown as cards; the visits by group in the page 1 table add up to 25,373.
 
 ## Pages
 
-1. **Monthly performance:** the three target cards, a line of within-target share by month with the
-   90% target, and the 90th percentile stay by group.
-2. **Daily flow:** arrivals and within-target share by hour of arrival, and patients waiting for a bed
-   at 8 a.m. by day.
-3. **What would help:** the scenario table and bar chart.
+| Page | What it shows |
+| --- | --- |
+| Monthly performance | Five cards, within-target share by month against the 90% target, results by patient group, wait for a doctor by month |
+| Daily flow | Arrivals and within-target share by hour of arrival, and admitted patients waiting at 8 a.m. each day |
+| What would help | Change in the share within target for the six options, by patient group |
 
 ## Row-level security
 
@@ -45,3 +48,7 @@ as the DAX measure.
 "Waiting for Bed at 8am" is a department-wide count and is not filtered by the Fast Track Lead role.
 Patients who left without being seen were never placed in an area; they are counted under the main
 department.
+
+The Fast Track Lead role was tested with **View as**: page 1 showed 5,074 low-urgency visits at 79.2% and 88 admitted
+patients at 33.0%, the same as a separate calculation in Python. In the Power BI service, people still have to
+be assigned to the roles.

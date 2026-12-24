@@ -1,0 +1,22 @@
+table boarders_8am
+
+	column day
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: day
+
+	column boarders
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: boarders
+
+	partition boarders_8am = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\ed-powerbi\boarders_8am.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"day", type date}, {"boarders", Int64.Type}}, "en-US")
+				in
+					Typed

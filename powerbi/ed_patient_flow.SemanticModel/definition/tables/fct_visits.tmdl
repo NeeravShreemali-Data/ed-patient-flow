@@ -1,0 +1,133 @@
+table fct_visits
+
+	/// All arrivals, including patients who left without being seen
+	measure 'Visits' = COUNTROWS ( fct_visits )
+		formatString: #,0
+
+	/// Visits with a length of stay
+	measure 'Completed Visits' = COUNT ( fct_visits[los_min] )
+		formatString: #,0
+
+	/// Share finished within the Ontario target for the patient's group
+	measure 'Within Target' = DIVIDE ( SUM ( fct_visits[within_target] ), [Completed Visits] )
+		formatString: 0.0%
+
+	/// Average hours in the department
+	measure 'Average Stay h' = DIVIDE ( AVERAGE ( fct_visits[los_min] ), 60 )
+		formatString: 0.0
+
+	/// Shortest stay that at least 90% of visits finished within (nearest rank, same as the SQL)
+	measure '90th Percentile Stay h' = VAR done = FILTER ( fct_visits, NOT ISBLANK ( fct_visits[los_min] ) ) VAR n = COUNTROWS ( done ) RETURN DIVIDE ( MAXX ( TOPN ( n - INT ( n / 10 ), done, fct_visits[los_min], ASC ), fct_visits[los_min] ), 60 )
+		formatString: 0.0
+
+	/// Triage to first assessment
+	measure 'Average Wait for Doctor h' = DIVIDE ( AVERAGE ( fct_visits[to_doctor_min] ), 60 )
+		formatString: 0.0
+
+	/// Decision to admit until leaving the department
+	measure 'Average Bed Wait h' = DIVIDE ( CALCULATE ( AVERAGE ( fct_visits[bed_wait_min] ), fct_visits[patient_group] = "ADMITTED" ), 60 )
+		formatString: 0.0
+
+	/// Share of arrivals
+	measure 'Left Without Being Seen' = DIVIDE ( CALCULATE ( [Visits], fct_visits[patient_group] = "LWBS" ), [Visits] )
+		formatString: 0.0%
+
+	/// CTAS 4-5, sent home
+	measure 'Low Urgency Within 4h' = CALCULATE ( [Within Target], fct_visits[patient_group] = "LOW_DISCHARGED" )
+		formatString: 0.0%
+
+	/// CTAS 1-3, sent home
+	measure 'High Urgency Within 8h' = CALCULATE ( [Within Target], fct_visits[patient_group] = "HIGH_DISCHARGED" )
+		formatString: 0.0%
+
+	/// All admitted patients
+	measure 'Admitted Within 8h' = CALCULATE ( [Within Target], fct_visits[patient_group] = "ADMITTED" )
+		formatString: 0.0%
+
+	/// Average arrivals per calendar day in the selected period
+	measure 'Arrivals per Day' = DIVIDE ( [Visits], COUNTROWS ( dim_date ) )
+		formatString: 0.0
+
+	/// Ontario's goal: 9 in 10 visits within the target time
+	measure 'Target 90%' = 0.9
+		formatString: 0%
+
+	/// Admitted patients still in the department at 8 a.m., average per day
+	measure 'Waiting for Bed at 8am' = AVERAGE ( boarders_8am[boarders] )
+		formatString: 0.0
+
+	column visit_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: visit_id
+
+	column arrival_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: arrival_date
+
+	column arrival_hour
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: arrival_hour
+
+	column ctas
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: ctas
+
+	column complaint_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: complaint_group
+
+	column patient_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: patient_group
+
+	column area
+		dataType: string
+		summarizeBy: none
+		sourceColumn: area
+
+	column disposition
+		dataType: string
+		summarizeBy: none
+		sourceColumn: disposition
+
+	column to_doctor_min
+		dataType: double
+		summarizeBy: none
+		sourceColumn: to_doctor_min
+
+	column care_min
+		dataType: double
+		summarizeBy: none
+		sourceColumn: care_min
+
+	column bed_wait_min
+		dataType: double
+		summarizeBy: none
+		sourceColumn: bed_wait_min
+
+	column los_min
+		dataType: double
+		summarizeBy: none
+		sourceColumn: los_min
+
+	column within_target
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: within_target
+
+	partition fct_visits = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\ed-powerbi\fct_visits.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"visit_id", Int64.Type}, {"arrival_date", type date}, {"arrival_hour", Int64.Type}, {"ctas", Int64.Type}, {"complaint_group", type text}, {"patient_group", type text}, {"area", type text}, {"disposition", type text}, {"to_doctor_min", type number}, {"care_min", type number}, {"bed_wait_min", type number}, {"los_min", type number}, {"within_target", Int64.Type}}, "en-US")
+				in
+					Typed

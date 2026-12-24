@@ -5,11 +5,12 @@ drafted, how the work was checked, and what changed after review.
 
 ## What the assistant drafted
 
-- The simulation, SQL, Python analysis, forecast, charts, Power BI model script and tests.
+- The simulation, SQL, Python analysis, forecast, charts, Power BI model and pages, and tests.
 - The commentary writer and its checker.
 - The documents.
 
-It also ran the live test of the commentary writer on my laptop.
+It also ran the live test of the commentary writer on my laptop, and opened, checked and saved the report
+in Power BI Desktop there.
 
 ## How the work was checked
 
@@ -33,10 +34,10 @@ It also ran the live test of the commentary writer on my laptop.
 | "Beds open 3 hours earlier" made admitted patients worse, which looked like a bug | Questioned before reporting | Tested shifts from 6 hours later to 12 earlier; it is a real effect of holding bed numbers fixed, now explained in the memo |
 | The commentary checker missed 4 of 11 reversed target results | Breaking correct text on purpose | Fixed the word list |
 | The first live run scored 11 of 11, but every draft contained a raw field name and 10 of 11 misnamed the measure, such as "8% of [admitted] patients were sent home within target" | Reading the drafts instead of trusting the score | New checks and clearer instructions, then a second run that included months never used for tuning |
+| The first Power BI table showed only its first column | Looking at the page in Power BI Desktop | Removed a setting that hid the other columns |
 | Two chart labels were cut off | Looking at the charts | Shorter titles, wider axis |
 
 ## What a person must still do
 
-- Build the Power BI report pages from `docs/04_powerbi_spec.md` and compare the cards.
 - Read and approve any commentary before it is sent.
 - Be able to explain every query, assumption and figure without notes.

@@ -49,6 +49,14 @@ beds. The last row is partly a model limit, explained in the [findings memo](doc
 
 ![Within target by hour of arrival](images/by_hour.png)
 
+### Power BI report
+
+![Monthly performance page](images/powerbi/01_monthly_performance.png)
+
+![Daily flow page](images/powerbi/02_daily_flow.png)
+
+[The third page](images/powerbi/03_what_would_help.png) compares the six options.
+
 ## What is built
 
 | Layer | What it does | Where |
@@ -59,7 +67,7 @@ beds. The last row is partly a model limit, explained in the [findings memo](doc
 | Analysis | Stage, hour, weekday and triage-level results; six what-if scenarios with margins of error | `src/edflow/analysis.py` |
 | Arrivals forecast | Hourly arrivals, tested on 24 weeks in six blocks, each unseen by the methods | `src/edflow/forecast.py` |
 | AI commentary | Drafts the monthly text; code checks it, allows one retry, then falls back to a template | `src/edflow/commentary/` |
-| Power BI | Model as a TMDL script: 12 DAX measures, row-level security roles. Report pages are not built yet | `powerbi/`, `docs/04_powerbi_spec.md` |
+| Power BI | Three-page report: 17 DAX measures, row-level security roles. Pages and model are also saved as text files, so changes can be reviewed | `powerbi/`, `docs/04_powerbi_spec.md` |
 
 **Forecast:** the average error is 1.37 arrivals an hour, against 1.89 for "same hour last week". Because
 the arrivals are simulated, the best possible error is known: 1.37. A more complex model could not do better on
@@ -90,7 +98,7 @@ still approves every draft. Details are in the [AI card](docs/05_ai_card.md).
 ```bash
 pip install -r requirements.txt
 python run_pipeline.py        # about 2 minutes, no API key needed
-python -m pytest              # 66 tests
+python -m pytest              # 67 tests
 ```
 
 The Synthea output is not in this repository; the cleaned list of visits is. To make it again, see
@@ -103,7 +111,7 @@ The Synthea output is not in this repository; the cleaned list of visits is. To 
 | [Requirements and KPIs](docs/01_requirements_and_kpis.md) | The request, and one definition for each measure |
 | [Simulation design](docs/02_simulation_design.md) | What is real, synthetic or assumed; calibration against Ontario |
 | [Findings memo](docs/03_findings_memo.md) | The answer for the program director |
-| [Power BI specification](docs/04_powerbi_spec.md) | Pages, expected values, security roles |
+| [Power BI report](docs/04_powerbi_spec.md) | Pages, expected values, security roles |
 | [AI card](docs/05_ai_card.md) | What the writer may do, how it is checked, live results |
 | [AI usage log](docs/06_ai_usage_log.md) | What the AI coding assistant did and how it was checked |
 | [Runbook](docs/07_runbook.md) | How to run it, and what to do when it fails |

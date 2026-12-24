@@ -1,0 +1,22 @@
+table dim_date
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column 'Month Start' = DATE ( YEAR ( dim_date[Date] ), MONTH ( dim_date[Date] ), 1 )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+
+	column Month = FORMAT ( dim_date[Date], "mmm yyyy" )
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Month Start'
+
+	partition dim_date = calculated
+		mode: import
+		source = CALENDAR ( DATE ( 2025, 10, 1 ), DATE ( 2026, 9, 30 ) )

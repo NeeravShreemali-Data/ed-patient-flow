@@ -1,0 +1,15 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table fct_visits
+ref table boarders_8am
+ref table dim_group
+ref table scenario_summary
+ref table dim_date
+
+ref role 'Fast Track Lead'
+ref role 'Program Director'
