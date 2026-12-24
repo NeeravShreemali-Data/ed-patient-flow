@@ -1,0 +1,34 @@
+synthea_reason,complaint_group,ctas1,ctas2,ctas3,ctas4,ctas5,p_admit
+NOT RECORDED,Not recorded,0.01,0.17,0.50,0.25,0.07,0.13
+Overdose (disorder),Mental health and substance use,0.10,0.45,0.38,0.06,0.01,0.12
+At increased risk for suicide (finding),Mental health and substance use,0.02,0.60,0.35,0.03,0.00,0.25
+Fracture of bone (disorder),Injury,0.00,0.10,0.45,0.40,0.05,0.07
+Sprain (morphologic abnormality),Injury,0.00,0.01,0.15,0.62,0.22,0.01
+Laceration - injury (disorder),Injury,0.00,0.04,0.21,0.60,0.15,0.01
+Concussion injury of brain (disorder),Injury,0.01,0.24,0.57,0.17,0.01,0.05
+Injury of neck (disorder),Injury,0.02,0.26,0.50,0.20,0.02,0.05
+Injury of knee (disorder),Injury,0.00,0.02,0.25,0.58,0.15,0.02
+Burn injury (morphologic abnormality),Injury,0.02,0.13,0.40,0.38,0.07,0.06
+Fracture of mandible (disorder),Injury,0.00,0.20,0.62,0.18,0.00,0.15
+Gunshot wound (disorder),Injury,0.55,0.37,0.08,0.00,0.00,0.45
+Traumatic injury of spinal cord and/or vertebral column (disorder),Injury,0.40,0.52,0.08,0.00,0.00,0.45
+Traumatic dislocation of temporomandibular joint (disorder),Injury,0.00,0.10,0.65,0.25,0.00,0.03
+Chronic pain (finding),Pain,0.00,0.06,0.49,0.37,0.08,0.05
+Primary fibromyalgia syndrome (disorder),Pain,0.00,0.04,0.46,0.42,0.08,0.05
+Chronic intractable migraine without aura (disorder),Neurological,0.00,0.18,0.62,0.18,0.02,0.04
+Seizure disorder (disorder),Neurological,0.10,0.47,0.38,0.05,0.00,0.18
+Cerebrovascular accident (disorder),Neurological,0.25,0.65,0.10,0.00,0.00,0.45
+Impacted molars (disorder),Dental,0.00,0.01,0.19,0.55,0.25,0.01
+Chronic congestive heart failure (disorder),Heart and breathing,0.05,0.50,0.43,0.02,0.00,0.40
+Myocardial infarction (disorder),Heart and breathing,0.30,0.67,0.03,0.00,0.00,0.45
+Asthma (disorder),Heart and breathing,0.03,0.42,0.48,0.07,0.00,0.14
+Childhood asthma (disorder),Heart and breathing,0.03,0.42,0.48,0.07,0.00,0.14
+Pneumonia (disorder),Heart and breathing,0.03,0.35,0.55,0.07,0.00,0.35
+Suspected lung cancer (situation),Heart and breathing,0.01,0.34,0.60,0.05,0.00,0.35
+Sepsis (disorder),Infection,0.25,0.65,0.10,0.00,0.00,0.45
+Sepsis caused by Pseudomonas (disorder),Infection,0.25,0.65,0.10,0.00,0.00,0.45
+Acute infective cystitis (disorder),Infection,0.00,0.04,0.42,0.45,0.09,0.05
+Pyelonephritis (disorder),Infection,0.00,0.20,0.70,0.10,0.00,0.25
+Acute allergic reaction (disorder),Allergic reaction,0.08,0.52,0.32,0.08,0.00,0.04
+Appendicitis (disorder),Abdominal,0.01,0.34,0.62,0.03,0.00,0.60
+Acute cholecystitis (disorder),Abdominal,0.01,0.34,0.62,0.03,0.00,0.45
