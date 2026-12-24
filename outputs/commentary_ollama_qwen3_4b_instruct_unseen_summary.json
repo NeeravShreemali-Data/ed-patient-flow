@@ -1,0 +1,7 @@
+{
+  "model": "ollama:qwen3:4b-instruct",
+  "months": 11,
+  "first_draft_ok": 11,
+  "ok_after_retry": 11,
+  "median_seconds": 20.2
+}

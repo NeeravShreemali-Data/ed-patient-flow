@@ -1,0 +1,18 @@
+{
+  "model": "template (no AI)",
+  "months": 11,
+  "first_draft_ok": 11,
+  "ok_after_retry": 11,
+  "median_seconds": 0.0,
+  "checker_catches": {
+    "figures swapped between groups": "11 of 11",
+    "one figure changed": "11 of 11",
+    "direction reversed": "11 of 11",
+    "target result reversed": "11 of 11",
+    "section left out": "11 of 11",
+    "cause invented": "11 of 11",
+    "advice given": "11 of 11",
+    "wrong measure": "11 of 11",
+    "field name copied": "11 of 11"
+  }
+}

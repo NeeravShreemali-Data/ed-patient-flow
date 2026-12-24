@@ -1,0 +1,6 @@
+patient_group,label
+LOW_DISCHARGED,"Low urgency, sent home"
+HIGH_DISCHARGED,"High urgency, sent home"
+ADMITTED,Admitted to hospital
+LWBS,Left without being seen
+STILL_IN_DEPARTMENT,Still in department at year end

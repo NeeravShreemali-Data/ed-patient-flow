@@ -1,0 +1,78 @@
+month,first_draft_ok,attempts,source,seconds,first_problems,second_problems,first_draft,second_draft,text
+2025-11,True,1,template (no AI),0.0,,,"Low urgency, sent home: 76% finished within the target time, worse than last month (87%). The 90% target was missed.
+High urgency, sent home: 86% finished within the target time, worse than last month (95%). The 90% target was missed.
+Admitted to hospital: 13% finished within the target time, worse than last month (37%). The 90% target was missed.
+Waiting for a bed: 10.0 admitted patients were waiting at 8 a.m. on an average day, worse than last month (3.1). The average wait for a doctor was 1.4 hours and 6.3% left without being seen.",,"Low urgency, sent home: 76% finished within the target time, worse than last month (87%). The 90% target was missed.
+High urgency, sent home: 86% finished within the target time, worse than last month (95%). The 90% target was missed.
+Admitted to hospital: 13% finished within the target time, worse than last month (37%). The 90% target was missed.
+Waiting for a bed: 10.0 admitted patients were waiting at 8 a.m. on an average day, worse than last month (3.1). The average wait for a doctor was 1.4 hours and 6.3% left without being seen."
+2025-12,True,1,template (no AI),0.0,,,"Low urgency, sent home: 74% finished within the target time, worse than last month (76%). The 90% target was missed.
+High urgency, sent home: 93% finished within the target time, better than last month (86%). The 90% target was met.
+Admitted to hospital: 20% finished within the target time, better than last month (13%). The 90% target was missed.
+Waiting for a bed: 7.6 admitted patients were waiting at 8 a.m. on an average day, better than last month (10.0). The average wait for a doctor was 1.1 hours and 2.7% left without being seen.",,"Low urgency, sent home: 74% finished within the target time, worse than last month (76%). The 90% target was missed.
+High urgency, sent home: 93% finished within the target time, better than last month (86%). The 90% target was met.
+Admitted to hospital: 20% finished within the target time, better than last month (13%). The 90% target was missed.
+Waiting for a bed: 7.6 admitted patients were waiting at 8 a.m. on an average day, better than last month (10.0). The average wait for a doctor was 1.1 hours and 2.7% left without being seen."
+2026-01,True,1,template (no AI),0.0,,,"Low urgency, sent home: 77% finished within the target time, better than last month (74%). The 90% target was missed.
+High urgency, sent home: 89% finished within the target time, worse than last month (93%). The 90% target was missed.
+Admitted to hospital: 27% finished within the target time, better than last month (20%). The 90% target was missed.
+Waiting for a bed: 6.4 admitted patients were waiting at 8 a.m. on an average day, better than last month (7.6). The average wait for a doctor was 1.2 hours and 6.6% left without being seen.",,"Low urgency, sent home: 77% finished within the target time, better than last month (74%). The 90% target was missed.
+High urgency, sent home: 89% finished within the target time, worse than last month (93%). The 90% target was missed.
+Admitted to hospital: 27% finished within the target time, better than last month (20%). The 90% target was missed.
+Waiting for a bed: 6.4 admitted patients were waiting at 8 a.m. on an average day, better than last month (7.6). The average wait for a doctor was 1.2 hours and 6.6% left without being seen."
+2026-02,True,1,template (no AI),0.0,,,"Low urgency, sent home: 81% finished within the target time, better than last month (77%). The 90% target was missed.
+High urgency, sent home: 91% finished within the target time, better than last month (89%). The 90% target was met.
+Admitted to hospital: 20% finished within the target time, worse than last month (27%). The 90% target was missed.
+Waiting for a bed: 6.9 admitted patients were waiting at 8 a.m. on an average day, worse than last month (6.4). The average wait for a doctor was 1.1 hours and 3.7% left without being seen.",,"Low urgency, sent home: 81% finished within the target time, better than last month (77%). The 90% target was missed.
+High urgency, sent home: 91% finished within the target time, better than last month (89%). The 90% target was met.
+Admitted to hospital: 20% finished within the target time, worse than last month (27%). The 90% target was missed.
+Waiting for a bed: 6.9 admitted patients were waiting at 8 a.m. on an average day, worse than last month (6.4). The average wait for a doctor was 1.1 hours and 3.7% left without being seen."
+2026-03,True,1,template (no AI),0.0,,,"Low urgency, sent home: 84% finished within the target time, better than last month (81%). The 90% target was missed.
+High urgency, sent home: 95% finished within the target time, better than last month (91%). The 90% target was met.
+Admitted to hospital: 40% finished within the target time, better than last month (20%). The 90% target was missed.
+Waiting for a bed: 3.2 admitted patients were waiting at 8 a.m. on an average day, better than last month (6.9). The average wait for a doctor was 0.7 hours and 0.4% left without being seen.",,"Low urgency, sent home: 84% finished within the target time, better than last month (81%). The 90% target was missed.
+High urgency, sent home: 95% finished within the target time, better than last month (91%). The 90% target was met.
+Admitted to hospital: 40% finished within the target time, better than last month (20%). The 90% target was missed.
+Waiting for a bed: 3.2 admitted patients were waiting at 8 a.m. on an average day, better than last month (6.9). The average wait for a doctor was 0.7 hours and 0.4% left without being seen."
+2026-04,True,1,template (no AI),0.0,,,"Low urgency, sent home: 83% finished within the target time, worse than last month (84%). The 90% target was missed.
+High urgency, sent home: 92% finished within the target time, worse than last month (95%). The 90% target was met.
+Admitted to hospital: 27% finished within the target time, worse than last month (40%). The 90% target was missed.
+Waiting for a bed: 6.5 admitted patients were waiting at 8 a.m. on an average day, worse than last month (3.2). The average wait for a doctor was 0.9 hours and 2.8% left without being seen.",,"Low urgency, sent home: 83% finished within the target time, worse than last month (84%). The 90% target was missed.
+High urgency, sent home: 92% finished within the target time, worse than last month (95%). The 90% target was met.
+Admitted to hospital: 27% finished within the target time, worse than last month (40%). The 90% target was missed.
+Waiting for a bed: 6.5 admitted patients were waiting at 8 a.m. on an average day, worse than last month (3.2). The average wait for a doctor was 0.9 hours and 2.8% left without being seen."
+2026-05,True,1,template (no AI),0.0,,,"Low urgency, sent home: 83% finished within the target time, about the same as last month (83%). The 90% target was missed.
+High urgency, sent home: 94% finished within the target time, better than last month (92%). The 90% target was met.
+Admitted to hospital: 45% finished within the target time, better than last month (27%). The 90% target was missed.
+Waiting for a bed: 3.0 admitted patients were waiting at 8 a.m. on an average day, better than last month (6.5). The average wait for a doctor was 0.7 hours and 0.6% left without being seen.",,"Low urgency, sent home: 83% finished within the target time, about the same as last month (83%). The 90% target was missed.
+High urgency, sent home: 94% finished within the target time, better than last month (92%). The 90% target was met.
+Admitted to hospital: 45% finished within the target time, better than last month (27%). The 90% target was missed.
+Waiting for a bed: 3.0 admitted patients were waiting at 8 a.m. on an average day, better than last month (6.5). The average wait for a doctor was 0.7 hours and 0.6% left without being seen."
+2026-06,True,1,template (no AI),0.0,,,"Low urgency, sent home: 76% finished within the target time, worse than last month (83%). The 90% target was missed.
+High urgency, sent home: 90% finished within the target time, worse than last month (94%). The 90% target was met.
+Admitted to hospital: 28% finished within the target time, worse than last month (45%). The 90% target was missed.
+Waiting for a bed: 7.3 admitted patients were waiting at 8 a.m. on an average day, worse than last month (3.0). The average wait for a doctor was 1.3 hours and 6.8% left without being seen.",,"Low urgency, sent home: 76% finished within the target time, worse than last month (83%). The 90% target was missed.
+High urgency, sent home: 90% finished within the target time, worse than last month (94%). The 90% target was met.
+Admitted to hospital: 28% finished within the target time, worse than last month (45%). The 90% target was missed.
+Waiting for a bed: 7.3 admitted patients were waiting at 8 a.m. on an average day, worse than last month (3.0). The average wait for a doctor was 1.3 hours and 6.8% left without being seen."
+2026-07,True,1,template (no AI),0.0,,,"Low urgency, sent home: 80% finished within the target time, better than last month (76%). The 90% target was missed.
+High urgency, sent home: 92% finished within the target time, better than last month (90%). The 90% target was met.
+Admitted to hospital: 16% finished within the target time, worse than last month (28%). The 90% target was missed.
+Waiting for a bed: 9.0 admitted patients were waiting at 8 a.m. on an average day, worse than last month (7.3). The average wait for a doctor was 1.0 hours and 4.1% left without being seen.",,"Low urgency, sent home: 80% finished within the target time, better than last month (76%). The 90% target was missed.
+High urgency, sent home: 92% finished within the target time, better than last month (90%). The 90% target was met.
+Admitted to hospital: 16% finished within the target time, worse than last month (28%). The 90% target was missed.
+Waiting for a bed: 9.0 admitted patients were waiting at 8 a.m. on an average day, worse than last month (7.3). The average wait for a doctor was 1.0 hours and 4.1% left without being seen."
+2026-08,True,1,template (no AI),0.0,,,"Low urgency, sent home: 70% finished within the target time, worse than last month (80%). The 90% target was missed.
+High urgency, sent home: 87% finished within the target time, worse than last month (92%). The 90% target was missed.
+Admitted to hospital: 23% finished within the target time, better than last month (16%). The 90% target was missed.
+Waiting for a bed: 8.6 admitted patients were waiting at 8 a.m. on an average day, better than last month (9.0). The average wait for a doctor was 1.6 hours and 10.8% left without being seen.",,"Low urgency, sent home: 70% finished within the target time, worse than last month (80%). The 90% target was missed.
+High urgency, sent home: 87% finished within the target time, worse than last month (92%). The 90% target was missed.
+Admitted to hospital: 23% finished within the target time, better than last month (16%). The 90% target was missed.
+Waiting for a bed: 8.6 admitted patients were waiting at 8 a.m. on an average day, better than last month (9.0). The average wait for a doctor was 1.6 hours and 10.8% left without being seen."
+2026-09,True,1,template (no AI),0.0,,,"Low urgency, sent home: 64% finished within the target time, worse than last month (70%). The 90% target was missed.
+High urgency, sent home: 78% finished within the target time, worse than last month (87%). The 90% target was missed.
+Admitted to hospital: 8% finished within the target time, worse than last month (23%). The 90% target was missed.
+Waiting for a bed: 13.5 admitted patients were waiting at 8 a.m. on an average day, worse than last month (8.6). The average wait for a doctor was 2.2 hours and 14.2% left without being seen.",,"Low urgency, sent home: 64% finished within the target time, worse than last month (70%). The 90% target was missed.
+High urgency, sent home: 78% finished within the target time, worse than last month (87%). The 90% target was missed.
+Admitted to hospital: 8% finished within the target time, worse than last month (23%). The 90% target was missed.
+Waiting for a bed: 13.5 admitted patients were waiting at 8 a.m. on an average day, worse than last month (8.6). The average wait for a doctor was 2.2 hours and 14.2% left without being seen."
